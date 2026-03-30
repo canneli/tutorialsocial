@@ -82,17 +82,18 @@
       let html = '';
 
       if (showIntro) {
-        // TELA DE INTRODUÇÃO
+        // TELA DE INTRODUÇÃO COM LINKS PARA ANDROID
         html = `
           <div class="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center font-sans">
-            <div class="w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(37,99,235,0.5)]">
+            <div class="w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(37,99,235,0.5)]">
               <i data-lucide="shield" style="width: 40px; height: 40px; color: white;"></i>
             </div>
             <h1 class="text-3xl font-extrabold mb-4">Como dar Acesso ao Instagram</h1>
             <p class="text-lg text-slate-300 mb-8 max-w-sm">
               Aprenda a dar acesso de criador/administrador sem precisar passar a sua senha!
             </p>
-            <div class="bg-slate-800 p-4 rounded-xl text-left mb-8 max-w-sm border border-slate-700">
+            
+            <div class="bg-slate-800 p-4 rounded-xl text-left mb-6 max-w-sm border border-slate-700 w-full">
               <div class="flex items-center gap-3 text-yellow-400 font-bold mb-2">
                 <i data-lucide="info" style="width: 20px; height: 20px;"></i>
                 <span>Como usar:</span>
@@ -101,9 +102,29 @@
                 Isto é um simulador. Apenas leia a instrução e clique onde estiver <strong>piscando em amarelo</strong>.
               </p>
             </div>
+
+            <!-- LINKS PARA DOWNLOAD (ANDROID) -->
+            <div class="w-full max-w-sm mb-8">
+              <p class="text-sm text-slate-400 mb-3 font-semibold uppercase tracking-wider">Downloads (Android)</p>
+              <div class="flex justify-center gap-4">
+                <a href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank" class="flex flex-col items-center gap-2 text-slate-300 hover:text-white transition-colors group">
+                  <div class="w-12 h-12 bg-slate-800 group-hover:bg-slate-700 rounded-full flex items-center justify-center border border-slate-700 group-hover:border-slate-500 transition-colors">
+                    <i data-lucide="download" style="width: 20px; height: 20px;"></i>
+                  </div>
+                  <span class="text-xs font-medium">Instagram</span>
+                </a>
+                <a href="https://play.google.com/store/apps/details?id=com.facebook.pages.app" target="_blank" class="flex flex-col items-center gap-2 text-slate-300 hover:text-white transition-colors group">
+                  <div class="w-12 h-12 bg-slate-800 group-hover:bg-slate-700 rounded-full flex items-center justify-center border border-slate-700 group-hover:border-slate-500 transition-colors">
+                    <i data-lucide="download" style="width: 20px; height: 20px;"></i>
+                  </div>
+                  <span class="text-xs font-medium">Business Suite</span>
+                </a>
+              </div>
+            </div>
+
             <button 
               onclick="startTutorial()"
-              class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-lg py-4 px-12 rounded-full transition-all active:scale-95 shadow-lg"
+              class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-lg py-4 px-12 rounded-full transition-all active:scale-95 shadow-lg w-full max-w-sm"
             >
               Começar Tutorial
             </button>
@@ -287,19 +308,27 @@
                 ` : ''}
 
                 ${step === 9 ? `
-                  <!-- TRANSIÇÃO (Passo 9) -->
+                  <!-- TRANSIÇÃO (Passo 9) COM LINK PARA DOWNLOAD -->
                   <div class="w-full h-full bg-blue-600 text-white flex flex-col items-center justify-center p-6 text-center z-10">
                     <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mb-6">
                       <i data-lucide="check-circle-2" style="width: 50px; height: 50px; color: white;"></i>
                     </div>
                     <h2 class="text-3xl font-extrabold mb-4">Metade concluída!</h2>
-                    <p class="mb-12 text-blue-100 text-lg">A sua conta está configurada.<br/><br/>Agora, vamos usar o aplicativo oficial do Meta para enviar o convite de acesso.</p>
-                    ${PulseClick(`
-                      <div class="w-full bg-white text-blue-700 font-extrabold text-lg py-4 rounded-xl shadow-2xl flex items-center justify-center gap-2">
-                        <i data-lucide="play-square" style="width: 24px; height: 24px;"></i>
-                        Abrir Meta Business Suite
-                      </div>
-                    `, 'w-full')}
+                    <p class="mb-10 text-blue-100 text-lg">A sua conta está configurada.<br/><br/>Agora, vamos usar o aplicativo oficial do Meta para enviar o convite de acesso.</p>
+                    
+                    <div class="w-full flex flex-col gap-4">
+                      ${PulseClick(`
+                        <div class="w-full bg-white text-blue-700 font-extrabold text-lg py-4 rounded-xl shadow-2xl flex items-center justify-center gap-2">
+                          <i data-lucide="play-square" style="width: 24px; height: 24px;"></i>
+                          Abrir Meta Business Suite
+                        </div>
+                      `, 'w-full')}
+                      
+                      <!-- Botão opcional para Android no Passo 9 -->
+                      <a href="https://play.google.com/store/apps/details?id=com.facebook.pages.app" target="_blank" class="mt-4 text-sm text-blue-200 underline decoration-blue-400/50 hover:text-white transition-colors flex items-center justify-center gap-2">
+                        Não tem o app? Baixe na Play Store
+                      </a>
+                    </div>
                   </div>
                 ` : ''}
 
@@ -443,10 +472,16 @@
                             <i data-lucide="check-circle-2" style="width: 48px; height: 48px;"></i>
                           </div>
                           <h2 class="text-3xl font-extrabold mb-3">Tudo Certo!</h2>
-                          <p class="text-gray-600 text-lg">O convite foi enviado para <strong>socialmedia@email.com</strong>.</p>
-                          <p class="text-gray-500 mt-4 text-sm bg-gray-50 p-4 rounded-xl border border-gray-100">
+                          <p class="text-gray-600 text-lg mb-2">O convite foi enviado para <strong>socialmedia@email.com</strong>.</p>
+                          <p class="text-gray-500 text-sm bg-gray-50 p-4 rounded-xl border border-gray-100 mb-6">
                             A pessoa só precisa abrir o e-mail dela, aceitar, e poderá postar no seu Instagram usando a própria senha dela!
                           </p>
+                          
+                          <!-- Botão para a pessoa que recebe o convite baixar o app caso não tenha -->
+                          <a href="https://play.google.com/store/apps/details?id=com.facebook.pages.app" target="_blank" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-600 font-bold py-3.5 rounded-xl border border-blue-200 transition-colors flex items-center justify-center gap-2">
+                            <i data-lucide="download" style="width: 18px; height: 18px;"></i>
+                            Baixar Meta Business Suite
+                          </a>
                         </div>
                       ` : ''}
                     </div>
