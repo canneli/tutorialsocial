@@ -1,532 +1,925 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Tutorial: Acesso ao Instagram</title>
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Lucide Icons via CDN -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <style>
-    /* Estilos base para garantir a mesma aparência do React */
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      -webkit-font-smoothing: antialiased;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preparação Araujo - Frutiger Aero</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* === ESTÉTICA FRUTIGER AERO === */
+        
+        @import url('https://fonts.googleapis.com/css2?family=Segoe+UI&display=swap');
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            background-color: #e0f7fa;
+        }
+
+        /* Fundo principal com gradiente de céu e grama */
+        .frutiger-bg {
+            background: linear-gradient(180deg, 
+                #2389da 0%, 
+                #56b4f5 30%, 
+                #bce6ff 60%, 
+                #e8fcf0 80%,
+                #81c784 100%);
+            min-height: 100vh;
+            position: relative;
+            z-index: 1;
+            background-attachment: fixed;
+        }
+
+        /* Efeito de Vidro (Aero Glass) */
+        .aero-glass {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.2) 100%);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 8px 32px 0 rgba(0, 50, 100, 0.15),
+                inset 0 2px 5px rgba(255, 255, 255, 0.8),
+                inset 0 -2px 5px rgba(0, 0, 0, 0.05);
+            border-radius: 16px;
+        }
+
+        .aero-glass-darker {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: inset 0 2px 8px rgba(255, 255, 255, 1);
+        }
+
+        /* Botões "Glossy" Brilhantes */
+        .glossy-btn {
+            background: linear-gradient(180deg, 
+                rgba(255,255,255,0.9) 0%, 
+                rgba(255,255,255,0.3) 49%, 
+                rgba(255,255,255,0.1) 50%, 
+                rgba(255,255,255,0.5) 100%), 
+                #4da8ff; /* Cor base azul claro */
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 9999px;
+            color: #0b3f70;
+            font-weight: 600;
+            text-shadow: 0 1px 1px rgba(255, 255, 255, 0.8);
+            box-shadow: 
+                0 4px 6px rgba(0, 0, 0, 0.1), 
+                inset 0 2px 3px rgba(255, 255, 255, 0.9);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .glossy-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(180deg, 
+                rgba(255,255,255,1) 0%, 
+                rgba(255,255,255,0.5) 49%, 
+                rgba(255,255,255,0.3) 50%, 
+                rgba(255,255,255,0.7) 100%), 
+                #66b5ff;
+            box-shadow: 
+                0 6px 12px rgba(0, 0, 0, 0.15), 
+                0 0 10px rgba(102, 181, 255, 0.5),
+                inset 0 2px 3px rgba(255, 255, 255, 1);
+        }
+
+        .glossy-btn.active {
+            background: linear-gradient(180deg, 
+                rgba(0,0,0,0.1) 0%, 
+                rgba(255,255,255,0.1) 49%, 
+                rgba(255,255,255,0.0) 50%, 
+                rgba(255,255,255,0.3) 100%), 
+                #2389da;
+            color: white;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+            box-shadow: inset 0 3px 6px rgba(0, 0, 0, 0.3);
+            border-color: #1a6ab0;
+        }
+
+        /* Reflexo extra nos botões */
+        .glossy-btn::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 5%;
+            width: 90%;
+            height: 40%;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.8), rgba(255,255,255,0));
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        /* Efeito de Bolhas */
+        .bubble-container {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        .bubble {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.9), rgba(255,255,255,0.2) 60%, rgba(255,255,255,0) 100%);
+            box-shadow: inset 0 0 15px rgba(255,255,255,0.6), 0 0 5px rgba(255,255,255,0.2);
+            animation: float 15s infinite ease-in-out;
+            bottom: -100px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0) scale(1); opacity: 0; }
+            10% { opacity: 1; }
+            50% { transform: translateY(-50vh) translateX(20px) scale(1.1); }
+            90% { opacity: 1; }
+            100% { transform: translateY(-110vh) translateX(-20px) scale(1); opacity: 0; }
+        }
+
+        /* Abas (Conteúdo) */
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Acordeão (Perguntas) */
+        .accordion-btn {
+            background: linear-gradient(to right, rgba(255,255,255,0.8), rgba(255,255,255,0.4));
+            border: 1px solid rgba(255,255,255,0.9);
+            box-shadow: inset 0 1px 2px rgba(255,255,255,1);
+            transition: all 0.2s;
+        }
+        .accordion-btn:hover {
+            background: linear-gradient(to right, rgba(255,255,255,1), rgba(255,255,255,0.6));
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-in-out, opacity 0.3s;
+            opacity: 0;
+        }
+        .accordion-content.open {
+            opacity: 1;
+        }
+        
+        /* Texto brilhante (títulos) */
+        .glossy-text {
+            background: linear-gradient(to bottom, #ffffff 0%, #aae3ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0px 2px 2px rgba(0,0,0,0.2));
+        }
+
+        /* Cartões internos */
+        .inner-card {
+            background: rgba(255, 255, 255, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 12px;
+            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.7);
+            transition: transform 0.2s;
+        }
+        .inner-card:hover {
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.7);
+        }
+
+        /* Estilos do Quiz */
+        .quiz-option {
+            background: linear-gradient(180deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.5) 100%);
+            border: 1px solid rgba(0, 100, 200, 0.3);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: left;
+            width: 100%;
+            font-size: 0.95rem;
+            color: #0b3f70;
+        }
+        .quiz-option:hover:not(.disabled) {
+            background: linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(220,240,255,0.8) 100%);
+            border-color: #4da8ff;
+            transform: translateX(4px);
+        }
+        .quiz-option.correct {
+            background: linear-gradient(180deg, #d4edda 0%, #a3e4b7 100%);
+            border-color: #28a745;
+            color: #155724;
+            font-weight: bold;
+        }
+        .quiz-option.wrong {
+            background: linear-gradient(180deg, #f8d7da 0%, #f1b0b7 100%);
+            border-color: #dc3545;
+            color: #721c24;
+        }
+        .quiz-option.disabled {
+            cursor: not-allowed;
+            opacity: 0.6;
+        }
+        .explanation-box {
+            display: none;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+    </style>
 </head>
-<body class="bg-black text-white m-0 p-0 overflow-hidden">
-  
-  <!-- Onde o nosso aplicativo será renderizado -->
-  <div id="root"></div>
+<body class="frutiger-bg text-gray-800">
 
-  <script>
-    // === ESTADO DO APLICATIVO ===
-    let step = 1;
-    let showIntro = true;
+    <!-- Fundo de Bolhas animadas -->
+    <div class="bubble-container" id="bubbles"></div>
 
-    // === TEXTOS DAS INSTRUÇÕES ===
-    const instructions = {
-      1: "Clique no Menu (três linhas) lá em cima.",
-      2: "Abra as 'Configurações e privacidade'.",
-      3: "Desça a tela e clique em 'Tipo de conta e ferramentas'.",
-      4: "Selecione 'Mudar para conta profissional'.",
-      5: "Clique em 'Continuar' para virar conta comercial.",
-      6: "Agora vamos ligar ao Facebook! Clique em 'Editar perfil'.",
-      7: "Clique em 'Página'.",
-      8: "Clique em 'Conectar Página existente' (ou crie uma).",
-      9: "O seu Instagram está pronto! 🎉\nAgora vamos abrir o Meta Business Suite para mandar o convite.",
-      10: "No Meta Business Suite, clique no Menu lá embaixo.",
-      11: "Acesse as 'Configurações'.",
-      12: "Clique em 'Pessoas'.",
-      13: "Clique no botão azul (+) para adicionar alguém.",
-      14: "Insira o e-mail da pessoa e avance.",
-      15: "Ative a chavinha e clique em 'Enviar Convite'.",
-      16: "TUDO CERTO! 🎉\nAvise a pessoa para olhar o e-mail e aceitar o convite."
-    };
-
-    // === FUNÇÕES DE AÇÃO ===
-    function nextStep(event) {
-      if (event) event.stopPropagation();
-      if (step < 16) {
-        step++;
-        render();
-      }
-    }
-
-    function startTutorial() {
-      showIntro = false;
-      render();
-    }
-
-    function resetTutorial() {
-      step = 1;
-      showIntro = true;
-      render();
-    }
-
-    // === COMPONENTE VISUAL DO CLIQUE ===
-    function PulseClick(children, className = '') {
-      return `
-        <div onclick="nextStep(event)" class="relative cursor-pointer ring-4 ring-yellow-400 animate-pulse rounded-xl z-50 ${className}" title="Clique aqui para continuar">
-          ${children}
-          <div class="absolute -inset-2 rounded-xl bg-yellow-400/40 animate-ping pointer-events-none"></div>
-        </div>
-      `;
-    }
-
-    // === FUNÇÃO DE RENDERIZAÇÃO PRINCIPAL ===
-    function render() {
-      const root = document.getElementById('root');
-      let html = '';
-
-      if (showIntro) {
-        // TELA DE INTRODUÇÃO COM LINKS PARA ANDROID
-        html = `
-          <div class="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-6 text-center font-sans">
-            <div class="w-20 h-20 bg-blue-600 rounded-3xl flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(37,99,235,0.5)]">
-              <i data-lucide="shield" style="width: 40px; height: 40px; color: white;"></i>
+    <div class="relative z-10 max-w-6xl mx-auto px-4 py-8 min-h-screen flex flex-col">
+        
+        <!-- Cabeçalho Principal -->
+        <header class="text-center mb-8">
+            <div class="inline-block aero-glass px-8 py-4 mb-4">
+                <h1 class="text-4xl md:text-5xl font-bold glossy-text tracking-wide uppercase">
+                    Araujo Manipulação
+                </h1>
+                <p class="text-lg text-blue-900 mt-2 font-medium">Painel de Preparação: Atendente Help Desk</p>
             </div>
-            <h1 class="text-3xl font-extrabold mb-4">Como dar Acesso ao Instagram</h1>
-            <p class="text-lg text-slate-300 mb-8 max-w-sm">
-              Aprenda a dar acesso de criador/administrador sem precisar passar a sua senha!
-            </p>
             
-            <div class="bg-slate-800 p-4 rounded-xl text-left mb-6 max-w-sm border border-slate-700 w-full">
-              <div class="flex items-center gap-3 text-yellow-400 font-bold mb-2">
-                <i data-lucide="info" style="width: 20px; height: 20px;"></i>
-                <span>Como usar:</span>
-              </div>
-              <p class="text-sm text-slate-300">
-                Isto é um simulador. Apenas leia a instrução e clique onde estiver <strong>piscando em amarelo</strong>.
-              </p>
-            </div>
+            <!-- Navegação -->
+            <nav class="flex flex-wrap justify-center gap-3 mt-6">
+                <button onclick="openTab('cenario')" class="glossy-btn active px-6 py-3 text-sm md:text-base">🏢 O Cenário</button>
+                <button onclick="openTab('perfil')" class="glossy-btn px-6 py-3 text-sm md:text-base">👤 O Seu Perfil</button>
+                <button onclick="openTab('glossario')" class="glossy-btn px-6 py-3 text-sm md:text-base">📖 Glossário</button>
+                <button onclick="openTab('diaadia')" class="glossy-btn px-6 py-3 text-sm md:text-base">🗓️ Dia a Dia</button>
+                <button onclick="openTab('perguntas')" class="glossy-btn px-6 py-3 text-sm md:text-base">❓ Perguntas</button>
+                <button onclick="openTab('quiz')" class="glossy-btn px-6 py-3 text-sm md:text-base">📝 Quiz Prático</button>
+                <button onclick="openTab('casos')" class="glossy-btn px-6 py-3 text-sm md:text-base">🎭 Casos</button>
+                <button onclick="openTab('roteiros')" class="glossy-btn px-6 py-3 text-sm md:text-base">💬 Roteiros Exatos</button>
+                <button onclick="openTab('roteiro-entrevista')" class="glossy-btn px-6 py-3 text-sm md:text-base">🗣️ A Entrevista</button>
+                <button onclick="openTab('dicas')" class="glossy-btn px-6 py-3 text-sm md:text-base">💡 Dicas</button>
+            </nav>
+        </header>
 
-            <!-- LINKS PARA DOWNLOAD (ANDROID) -->
-            <div class="w-full max-w-sm mb-8">
-              <p class="text-sm text-slate-400 mb-3 font-semibold uppercase tracking-wider">Downloads (Android)</p>
-              <div class="flex justify-center gap-4">
-                <a href="https://play.google.com/store/apps/details?id=com.instagram.android" target="_blank" class="flex flex-col items-center gap-2 text-slate-300 hover:text-white transition-colors group">
-                  <div class="w-12 h-12 bg-slate-800 group-hover:bg-slate-700 rounded-full flex items-center justify-center border border-slate-700 group-hover:border-slate-500 transition-colors">
-                    <i data-lucide="download" style="width: 20px; height: 20px;"></i>
-                  </div>
-                  <span class="text-xs font-medium">Instagram</span>
-                </a>
-                <a href="https://play.google.com/store/apps/details?id=com.facebook.pages.app" target="_blank" class="flex flex-col items-center gap-2 text-slate-300 hover:text-white transition-colors group">
-                  <div class="w-12 h-12 bg-slate-800 group-hover:bg-slate-700 rounded-full flex items-center justify-center border border-slate-700 group-hover:border-slate-500 transition-colors">
-                    <i data-lucide="download" style="width: 20px; height: 20px;"></i>
-                  </div>
-                  <span class="text-xs font-medium">Business Suite</span>
-                </a>
-              </div>
-            </div>
+        <!-- Área de Conteúdo -->
+        <main class="aero-glass-darker p-6 md:p-8 flex-grow mb-8 relative">
+            
+            <!-- ABA 1: CENÁRIO -->
+            <section id="cenario" class="tab-content active">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">🏢</span> O Cenário: A Empresa e o Setor
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="inner-card p-6">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 border-2 border-white shadow-sm">
+                            <span class="text-2xl">💊</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">Drogaria Araujo</h3>
+                        <p class="text-gray-700 leading-relaxed">Mais de 100 anos de história, sinônimo de confiança em Minas Gerais. O lema histórico <strong>"Tem de tudo"</strong> reflete a busca por resolver o problema do cliente.</p>
+                    </div>
+                    
+                    <div class="inner-card p-6">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 border-2 border-white shadow-sm">
+                            <span class="text-2xl">🔬</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">Laboratório de Manipulação</h3>
+                        <p class="text-gray-700 leading-relaxed">É um setor que exige <strong>alta confiança</strong>. O cliente está comprando um medicamento feito sob medida (fórmulas dermatológicas, suplementos, hormônios, etc.).</p>
+                    </div>
 
-            <button 
-              onclick="startTutorial()"
-              class="bg-blue-600 hover:bg-blue-500 text-white font-bold text-lg py-4 px-12 rounded-full transition-all active:scale-95 shadow-lg w-full max-w-sm"
-            >
-              Começar Tutorial
-            </button>
-          </div>
-        `;
-      } else {
-        // TELA DO SIMULADOR (CELULAR)
-        const topSteps = [2, 3, 5, 8, 10, 11, 13, 14, 15];
-        const isTop = topSteps.includes(step);
-
-        html = `
-          <div class="min-h-screen bg-black flex flex-col items-center justify-center font-sans overflow-hidden">
-            <!-- Container Principal (Celular) -->
-            <div class="w-full h-[100dvh] md:h-[750px] md:w-[375px] bg-white md:rounded-[3rem] md:border-[10px] border-slate-800 shadow-2xl relative flex flex-col overflow-hidden">
-              
-              <!-- Notch (Aparece apenas no PC) -->
-              <div class="hidden md:block absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-slate-800 rounded-b-2xl z-[100]"></div>
-
-              <!-- Notificação Flutuante de Instrução -->
-              <div class="absolute left-3 right-3 z-[90] bg-slate-900/95 backdrop-blur-md text-white p-4 rounded-2xl shadow-2xl transition-all duration-500 ease-in-out border border-slate-700 flex flex-col gap-2 ${isTop ? 'top-10 md:top-14' : 'bottom-10 md:bottom-20'}">
-                <div class="flex justify-between items-center">
-                  <span class="text-yellow-400 font-bold text-xs tracking-wider">PASSO ${step} DE 16</span>
-                  ${step === 16 ? `<i data-lucide="check-circle-2" style="width: 16px; height: 16px; color: #4ade80;"></i>` : ''}
+                    <div class="inner-card p-6">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center mb-4 border-2 border-white shadow-sm">
+                            <span class="text-2xl">⚔️</span>
+                        </div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">A Concorrência</h3>
+                        <p class="text-gray-700 leading-relaxed">O mercado de manipulação tem muita guerra de preços. Seu papel é mostrar que a Araujo oferece <strong>qualidade, procedência garantida e segurança</strong>, justificando o valor.</p>
+                    </div>
                 </div>
-                <p class="text-[15px] font-medium leading-snug whitespace-pre-line">${instructions[step].replace(/\n/g, '<br/>')}</p>
-                ${step === 16 ? `
-                  <button onclick="resetTutorial()" class="mt-3 w-full bg-slate-700 hover:bg-slate-600 text-white font-bold py-2.5 rounded-lg text-sm transition-colors flex items-center justify-center gap-2">
-                    <i data-lucide="refresh-ccw" style="width: 16px; height: 16px;"></i> Refazer Tutorial
-                  </button>
-                ` : ''}
-              </div>
-              
-              <!-- TELA DOS APPS -->
-              <div class="w-full h-full bg-white text-black overflow-hidden relative flex flex-col md:pt-4">
+            </section>
+
+            <!-- ABA 2: PERFIL -->
+            <section id="perfil" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">👤</span> O Seu Perfil Ideal
+                </h2>
+                <p class="text-lg text-gray-700 mb-6 font-medium">Você precisa demonstrar um equilíbrio perfeito entre <strong class="text-blue-800">atendimento acolhedor</strong> e <strong class="text-green-700">fome de vendas</strong>.</p>
                 
-                ${step >= 1 && step <= 8 ? `
-                  <!-- INSTAGRAM SCREENS (Passos 1 ao 8) -->
-                  <div class="w-full h-full flex flex-col bg-white">
-                    
-                    ${[1, 2, 6].includes(step) ? `
-                      <div class="flex justify-between items-center px-4 py-3 border-b border-gray-100 mt-2 md:mt-0">
-                        <span class="font-bold text-lg">seu_negocio</span>
-                        <div class="flex gap-4 items-center">
-                          <i data-lucide="plus-square" style="width: 26px; height: 26px;"></i>
-                          ${step === 1 ? PulseClick(`<div class="p-1 -m-1"><i data-lucide="menu" style="width: 28px; height: 28px;"></i></div>`) : `<i data-lucide="menu" style="width: 28px; height: 28px;"></i>`}
-                        </div>
-                      </div>
-                    ` : ''}
-                    
-                    ${[3, 4, 5, 7, 8].includes(step) ? `
-                      <div class="flex items-center px-4 py-3 border-b border-gray-100 mt-2 md:mt-0">
-                        <i data-lucide="chevron-right" style="width: 28px; height: 28px;" class="rotate-180 mr-3"></i>
-                        <span class="font-bold text-lg">
-                          ${step === 3 ? "Configurações" : step === 4 ? "Ferramentas" : step === 7 ? "Editar perfil" : step === 8 ? "Página" : ""}
-                        </span>
-                      </div>
-                    ` : ''}
-
-                    <div class="flex-1 overflow-y-auto relative pb-10">
-                      
-                      ${[1, 2, 6].includes(step) ? `
-                        <div class="p-4 h-full relative">
-                          <div class="flex items-center justify-between mb-5">
-                            <div class="w-20 h-20 rounded-full p-1 bg-gradient-to-tr from-yellow-400 via-red-500 to-fuchsia-600">
-                              <div class="w-full h-full bg-white rounded-full border-2 border-white flex items-center justify-center bg-gray-100">
-                                <i data-lucide="user" style="width: 32px; height: 32px; color: #9ca3af;"></i>
-                              </div>
-                            </div>
-                            <div class="flex gap-5 text-center flex-1 justify-center">
-                              <div><div class="font-bold text-lg">120</div><div class="text-[13px] text-gray-600">Posts</div></div>
-                              <div><div class="font-bold text-lg">10k</div><div class="text-[13px] text-gray-600">Seguidores</div></div>
-                              <div><div class="font-bold text-lg">500</div><div class="text-[13px] text-gray-600">Seguindo</div></div>
-                            </div>
-                          </div>
-                          <div class="font-bold text-sm mb-1">Seu Negócio / Loja</div>
-                          <div class="text-sm mb-4 text-gray-800">Perfil oficial.<br/>Tudo o que você precisa está aqui 👇</div>
-                          
-                          ${step === 6 ? PulseClick(`<div class="w-full bg-gray-100 text-center font-bold py-2 rounded-lg text-sm">Editar perfil</div>`, 'mb-4') : `<div class="w-full bg-gray-100 text-center font-bold py-2 rounded-lg mb-4 text-sm">Editar perfil</div>`}
-
-                          <div class="grid grid-cols-3 gap-1">
-                            ${[1,2,3,4,5,6,7,8,9].map(() => `<div class="aspect-square bg-gray-200"></div>`).join('')}
-                          </div>
-
-                          ${step === 2 ? `
-                            <div class="absolute -inset-4 bg-black/60 z-20 flex flex-col justify-end transition-opacity h-[120%]">
-                              <div class="bg-white rounded-t-3xl p-5 pb-8 shadow-2xl transform transition-transform">
-                                <div class="w-12 h-1.5 bg-gray-300 rounded-full mx-auto mb-6"></div>
-                                ${PulseClick(`
-                                  <div class="flex items-center gap-4 p-3 hover:bg-gray-50 rounded-xl">
-                                    <i data-lucide="settings" style="width: 24px; height: 24px;" class="text-gray-800"></i>
-                                    <span class="font-medium text-lg">Configurações e privacidade</span>
-                                  </div>
-                                `, 'mb-2')}
-                                <div class="flex items-center gap-4 p-3 text-gray-500"><i data-lucide="refresh-ccw" style="width: 24px; height: 24px;"></i><span>Sua atividade</span></div>
-                                <div class="flex items-center gap-4 p-3 text-gray-500"><i data-lucide="search" style="width: 24px; height: 24px;"></i><span>Arquivo</span></div>
-                              </div>
-                            </div>
-                          ` : ''}
-                        </div>
-                      ` : ''}
-
-                      ${step === 3 ? `
-                        <div class="p-4">
-                          <div class="font-bold text-gray-500 text-xs mb-2 mt-2">CONTA</div>
-                          <div class="flex items-center justify-between p-3 border-b border-gray-100 text-gray-500"><span>Central de Contas</span><i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></div>
-                          <div class="flex items-center justify-between p-3 border-b border-gray-100 text-gray-500"><span>Notificações</span><i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></div>
-                          <div class="flex items-center justify-between p-3 border-b border-gray-100 text-gray-500"><span>Privacidade</span><i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i></div>
-                          
-                          <div class="font-bold text-gray-500 text-xs mt-8 mb-2">PARA PROFISSIONAIS</div>
-                          ${PulseClick(`
-                            <div class="flex items-center justify-between p-3 bg-blue-50/50 rounded-lg">
-                              <span class="font-medium">Tipo de conta e ferramentas</span>
-                              <i data-lucide="chevron-right" style="width: 18px; height: 18px;"></i>
-                            </div>
-                          `)}
-                        </div>
-                      ` : ''}
-
-                      ${step === 4 ? `
-                        <div class="p-4 mt-2">
-                          ${PulseClick(`
-                            <div class="text-blue-500 font-medium text-lg p-4 border-b border-gray-100 bg-blue-50/30 rounded-t-xl">Mudar para conta profissional</div>
-                          `)}
-                          <div class="text-blue-500 font-medium text-lg p-4 border-b border-gray-100">Adicionar nova conta profissional</div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 5 ? `
-                        <div class="p-6 flex flex-col items-center justify-center h-full text-center pb-24">
-                          <div class="w-28 h-28 bg-gray-100 rounded-full flex items-center justify-center mb-8 mt-10">
-                            <i data-lucide="user" style="width: 48px; height: 48px;" class="text-gray-800"></i>
-                          </div>
-                          <h2 class="text-2xl font-bold mb-3">Obtenha ferramentas profissionais</h2>
-                          <p class="text-gray-500 mb-8 leading-relaxed">Com uma conta profissional, você tem acesso a insights, anúncios e opções avançadas de gerenciamento.</p>
-                          <div class="mt-auto w-full">
-                            ${PulseClick(`<div class="w-full bg-blue-500 text-white font-bold py-3.5 rounded-xl text-lg">Continuar</div>`)}
-                          </div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 7 ? `
-                        <div class="p-4 mt-2">
-                          <div class="flex justify-center mb-6">
-                            <div class="w-24 h-24 bg-gray-200 rounded-full border-4 border-white shadow-sm"></div>
-                          </div>
-                          <div class="border-b border-gray-100 py-3 text-gray-500">Nome: <span class="text-black">Seu Negócio</span></div>
-                          <div class="border-b border-gray-100 py-3 text-gray-500">Username: <span class="text-black">seu_negocio</span></div>
-                          
-                          <div class="font-bold text-gray-500 text-xs mt-8 mb-2">INFORMAÇÕES COMERCIAIS</div>
-                          ${PulseClick(`
-                            <div class="flex items-center justify-between py-3.5 px-2 bg-gray-50 rounded-lg">
-                              <span class="font-medium">Página</span>
-                              <div class="flex items-center gap-1">
-                                <span class="text-orange-500 text-sm font-medium">Conectar</span>
-                                <i data-lucide="chevron-right" style="width: 18px; height: 18px;" class="text-gray-400"></i>
-                              </div>
-                            </div>
-                          `)}
-                          <div class="flex items-center justify-between py-3 px-2 border-b border-gray-100 text-gray-500">
-                            <span>Categoria</span><span>Criador de conteúdo</span>
-                          </div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 8 ? `
-                        <div class="p-6 flex flex-col items-center text-center h-full pb-20">
-                          <div class="w-16 h-16 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-6 mt-10">
-                            <i data-lucide="shield" style="width: 32px; height: 32px;"></i>
-                          </div>
-                          <h2 class="text-2xl font-bold mb-3">Conectar à Página do Facebook</h2>
-                          <p class="text-gray-500 mb-8 text-sm leading-relaxed">Isso é obrigatório para você conseguir usar aplicativos como o Meta Business Suite para agendar posts e adicionar administradores.</p>
-                          
-                          <div class="w-full space-y-3 mt-auto">
-                            ${PulseClick(`<div class="w-full bg-blue-500 text-white font-bold py-3.5 rounded-xl">Conectar Página existente</div>`)}
-                            <div class="w-full bg-gray-100 text-black font-bold py-3.5 rounded-xl">Criar nova Página</div>
-                          </div>
-                        </div>
-                      ` : ''}
-                    </div>
-                  </div>
-                ` : ''}
-
-                ${step === 9 ? `
-                  <!-- TRANSIÇÃO (Passo 9) COM LINK PARA DOWNLOAD -->
-                  <div class="w-full h-full bg-blue-600 text-white flex flex-col items-center justify-center p-6 text-center z-10">
-                    <div class="w-24 h-24 bg-white/20 rounded-full flex items-center justify-center mb-6">
-                      <i data-lucide="check-circle-2" style="width: 50px; height: 50px; color: white;"></i>
-                    </div>
-                    <h2 class="text-3xl font-extrabold mb-4">Metade concluída!</h2>
-                    <p class="mb-10 text-blue-100 text-lg">A sua conta está configurada.<br/><br/>Agora, vamos usar o aplicativo oficial do Meta para enviar o convite de acesso.</p>
-                    
-                    <div class="w-full flex flex-col gap-4">
-                      ${PulseClick(`
-                        <div class="w-full bg-white text-blue-700 font-extrabold text-lg py-4 rounded-xl shadow-2xl flex items-center justify-center gap-2">
-                          <i data-lucide="play-square" style="width: 24px; height: 24px;"></i>
-                          Abrir Meta Business Suite
-                        </div>
-                      `, 'w-full')}
-                      
-                      <!-- Botão opcional para Android no Passo 9 -->
-                      <a href="https://play.google.com/store/apps/details?id=com.facebook.pages.app" target="_blank" class="mt-4 text-sm text-blue-200 underline decoration-blue-400/50 hover:text-white transition-colors flex items-center justify-center gap-2">
-                        Não tem o app? Baixe na Play Store
-                      </a>
-                    </div>
-                  </div>
-                ` : ''}
-
-                ${step >= 10 ? `
-                  <!-- META BUSINESS SUITE (Passos 10 ao 16) -->
-                  <div class="w-full h-full flex flex-col bg-[#F0F2F5]">
-                    
-                    ${step === 10 ? `
-                      <div class="bg-white px-4 py-3 shadow-sm flex items-center gap-3 mt-2 md:mt-0">
-                        <div class="w-10 h-10 bg-gradient-to-tr from-blue-500 to-indigo-600 rounded-full flex items-center justify-center text-white font-bold shadow-sm">N</div>
-                        <div>
-                          <div class="font-bold leading-tight">Seu Negócio</div>
-                          <div class="text-xs text-gray-500">Meta Business Suite</div>
-                        </div>
-                      </div>
-                    ` : ''}
-
-                    ${[11, 12, 13, 14, 15].includes(step) ? `
-                      <div class="bg-white px-4 py-3 shadow-sm border-b flex items-center mt-2 md:mt-0">
-                        <i data-lucide="chevron-right" style="width: 28px; height: 28px;" class="rotate-180 mr-3 text-gray-600"></i>
-                        <span class="font-bold text-lg">
-                          ${step === 11 ? "Menu" : step === 12 ? "Configurações" : step === 13 ? "Pessoas" : step === 14 ? "Convidar Pessoas" : "Acessos"}
-                        </span>
-                      </div>
-                    ` : ''}
-
-                    <div class="flex-1 overflow-y-auto relative pb-16">
-                      
-                      ${step === 10 ? `
-                        <div class="p-4 space-y-4">
-                          <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-                            <div class="text-sm text-gray-500 font-medium mb-1">Alcance do Instagram</div>
-                            <div class="text-3xl font-bold flex items-center gap-2">
-                              14.5K <span class="text-green-600 text-sm font-medium bg-green-50 px-2 py-0.5 rounded-full">↑ 12%</span>
-                            </div>
-                          </div>
-                          <div class="bg-white p-5 rounded-2xl shadow-sm border border-gray-100">
-                            <div class="font-bold text-lg mb-2">Criar Publicação</div>
-                            <div class="text-sm text-gray-500 mb-4">Programe posts para o Instagram e Facebook ao mesmo tempo.</div>
-                            <div class="w-full bg-blue-50 text-blue-600 font-bold py-2 rounded-lg text-center">Criar</div>
-                          </div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 11 ? `
-                        <div class="bg-white min-h-full">
-                          <div class="flex items-center gap-4 p-4 border-b border-gray-100 text-gray-600"><i data-lucide="shield" style="width: 24px; height: 24px;"></i><span class="text-lg">Anúncios</span></div>
-                          <div class="flex items-center gap-4 p-4 border-b border-gray-100 text-gray-600"><i data-lucide="play-square" style="width: 24px; height: 24px;"></i><span class="text-lg">Planejador de Conteúdo</span></div>
-                          <div class="flex items-center gap-4 p-4 border-b border-gray-100 text-gray-600"><i data-lucide="message-circle" style="width: 24px; height: 24px;"></i><span class="text-lg">Caixa de Entrada</span></div>
-                          
-                          ${PulseClick(`
-                            <div class="flex items-center gap-4 p-4 bg-gray-50 rounded-xl text-black border border-gray-200">
-                              <i data-lucide="settings" style="width: 24px; height: 24px;" class="text-blue-600"></i>
-                              <span class="font-bold text-lg">Configurações</span>
-                            </div>
-                          `, 'm-2')}
-                        </div>
-                      ` : ''}
-
-                      ${step === 12 ? `
-                        <div class="bg-white min-h-full p-2">
-                          ${PulseClick(`
-                            <div class="flex items-center gap-4 p-4 bg-blue-50/50 rounded-xl border border-blue-100 mb-2">
-                              <i data-lucide="user" style="width: 24px; height: 24px;" class="text-blue-600"></i>
-                              <span class="font-bold text-lg">Pessoas e Acessos</span>
-                            </div>
-                          `)}
-                          <div class="flex items-center gap-4 p-4 text-gray-600"><i data-lucide="shield" style="width: 24px; height: 24px;"></i><span class="text-lg">Ativos do Negócio</span></div>
-                          <div class="flex items-center gap-4 p-4 text-gray-600"><i data-lucide="mail" style="width: 24px; height: 24px;"></i><span class="text-lg">Solicitações Pendentes</span></div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 13 ? `
-                        <div class="p-4 h-full bg-white relative">
-                          <div class="font-bold text-gray-800 mb-4">Pessoas com acesso</div>
-                          <div class="flex items-center gap-4 p-4 border border-gray-200 rounded-xl mb-4 shadow-sm">
-                            <div class="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center"><i data-lucide="user" style="width: 24px; height: 24px;" class="text-gray-500"></i></div>
-                            <div>
-                              <div class="font-bold text-lg">Você (Dono)</div>
-                              <div class="text-sm text-gray-500">Controle Total</div>
-                            </div>
-                          </div>
-                          
-                          <div class="absolute bottom-24 right-6 md:bottom-12">
-                            ${PulseClick(`
-                              <div class="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center text-white shadow-[0_10px_20px_rgba(37,99,235,0.4)]">
-                                <i data-lucide="user-plus" style="width: 28px; height: 28px;"></i>
-                              </div>
-                            `)}
-                          </div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 14 ? `
-                        <div class="p-5 h-full bg-white flex flex-col">
-                          <p class="text-gray-600 mb-6 text-lg">Insira o endereço de e-mail da pessoa que você vai convidar para cuidar da conta.</p>
-                          <div class="p-4 border-2 border-blue-500 bg-blue-50/20 rounded-xl flex items-center gap-3 mb-6 shadow-sm">
-                            <i data-lucide="mail" style="width: 24px; height: 24px;" class="text-blue-500"></i>
-                            <span class="text-gray-800 font-medium text-lg">socialmedia@email.com</span>
-                          </div>
-                          
-                          <div class="mt-auto pb-6">
-                            ${PulseClick(`<div class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl text-center text-lg shadow-lg">Avançar</div>`)}
-                          </div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 15 ? `
-                        <div class="p-5 h-full bg-white flex flex-col">
-                          <p class="text-gray-800 mb-4 font-bold text-lg">Liberar permissões</p>
-                          
-                          <div class="border border-gray-200 rounded-2xl p-5 mb-4 shadow-sm">
-                            <div class="flex items-center gap-3 mb-5">
-                              <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-yellow-400 via-red-500 to-fuchsia-600 p-[2px]">
-                                <div class="w-full h-full bg-white rounded-full"></div>
-                              </div>
-                              <span class="font-bold text-lg">Seu Instagram</span>
-                            </div>
-                            
-                            <div class="flex items-center justify-between border-t border-gray-100 pt-4 mt-2">
-                              <div>
-                                <span class="block font-bold text-gray-800">Conteúdo e Mensagens</span>
-                                <span class="text-xs text-gray-500">Criar posts e responder DMs</span>
-                              </div>
-                              <!-- Fake Toggle -->
-                              <div class="w-12 h-6 bg-blue-600 rounded-full relative shadow-inner">
-                                <div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full shadow-sm"></div>
-                              </div>
-                            </div>
-                          </div>
-
-                          <div class="mt-auto pb-6">
-                            ${PulseClick(`<div class="w-full bg-blue-600 text-white font-bold py-4 rounded-xl text-center text-lg shadow-lg">Enviar Convite</div>`)}
-                          </div>
-                        </div>
-                      ` : ''}
-
-                      ${step === 16 ? `
-                        <div class="p-8 h-full bg-white flex flex-col items-center justify-center text-center">
-                          <div class="w-24 h-24 bg-green-100 rounded-full flex items-center justify-center mb-6 text-green-600 shadow-inner">
-                            <i data-lucide="check-circle-2" style="width: 48px; height: 48px;"></i>
-                          </div>
-                          <h2 class="text-3xl font-extrabold mb-3">Tudo Certo!</h2>
-                          <p class="text-gray-600 text-lg mb-2">O convite foi enviado para <strong>socialmedia@email.com</strong>.</p>
-                          <p class="text-gray-500 text-sm bg-gray-50 p-4 rounded-xl border border-gray-100 mb-6">
-                            A pessoa só precisa abrir o e-mail dela, aceitar, e poderá postar no seu Instagram usando a própria senha dela!
-                          </p>
-                          
-                          <!-- Botão para a pessoa que recebe o convite baixar o app caso não tenha -->
-                          <a href="https://play.google.com/store/apps/details?id=com.facebook.pages.app" target="_blank" class="w-full bg-blue-50 hover:bg-blue-100 text-blue-600 font-bold py-3.5 rounded-xl border border-blue-200 transition-colors flex items-center justify-center gap-2">
-                            <i data-lucide="download" style="width: 18px; height: 18px;"></i>
-                            Baixar Meta Business Suite
-                          </a>
-                        </div>
-                      ` : ''}
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="aero-glass p-6">
+                        <h3 class="text-2xl font-bold text-teal-800 mb-4 border-b border-white pb-2">Soft Skills (Comportamento)</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> Comunicação clara e sorriso na voz.</li>
+                            <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> Escuta ativa (entender a dor do cliente).</li>
+                            <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> Empatia e persuasão.</li>
+                            <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> Resiliência (saber ouvir "não" e continuar motivado).</li>
+                            <li class="flex items-start gap-2"><span class="text-green-600 font-bold">✓</span> Foco em metas e agilidade.</li>
+                        </ul>
                     </div>
 
-                    ${[10, 11].includes(step) ? `
-                      <div class="bg-white border-t border-gray-200 flex justify-around items-center py-3 px-2 pb-6 text-gray-400 shrink-0">
-                        <div class="flex flex-col items-center gap-1"><i data-lucide="home" style="width: 24px; height: 24px;"></i><span class="text-[10px]">Início</span></div>
-                        <div class="flex flex-col items-center gap-1"><i data-lucide="play-square" style="width: 24px; height: 24px;"></i><span class="text-[10px]">Conteúdo</span></div>
-                        <div class="w-14 h-10 bg-blue-100 rounded-2xl flex items-center justify-center text-blue-600 -mt-2"><i data-lucide="plus-square" style="width: 22px; height: 22px;"></i></div>
-                        <div class="flex flex-col items-center gap-1"><i data-lucide="message-circle" style="width: 24px; height: 24px;"></i><span class="text-[10px]">Inbox</span></div>
+                    <div class="aero-glass p-6">
+                        <h3 class="text-2xl font-bold text-teal-800 mb-4 border-b border-white pb-2">Hard Skills (Técnica)</h3>
+                        <ul class="space-y-3">
+                            <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">✓</span> Digitação rápida e precisão.</li>
+                            <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">✓</span> Facilidade com sistemas de gestão.</li>
+                            <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">✓</span> Matemática básica rápida (orçamentos e descontos).</li>
+                            <li class="flex items-start gap-2"><span class="text-blue-600 font-bold">✓</span> Técnicas de negociação (contorno de objeções).</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 3: GLOSSÁRIO -->
+            <section id="glossario" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">📖</span> Glossário Prático
+                </h2>
+                <p class="mb-6 text-gray-700">Use essas palavras durante a entrevista para mostrar que você entende do negócio:</p>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <div class="inner-card p-4">
+                        <strong class="text-blue-900 block text-lg">Conversão</strong>
+                        <p class="text-sm text-gray-600 mt-1">A porcentagem de orçamentos que efetivamente viram vendas. Ex: "Meu foco é aumentar a taxa de conversão".</p>
+                    </div>
+                    <div class="inner-card p-4">
+                        <strong class="text-blue-900 block text-lg">Ticket Médio</strong>
+                        <p class="text-sm text-gray-600 mt-1">O valor médio que cada cliente gasta por compra na farmácia/laboratório.</p>
+                    </div>
+                    <div class="inner-card p-4">
+                        <strong class="text-blue-900 block text-lg">Fórmula / Receita</strong>
+                        <p class="text-sm text-gray-600 mt-1">O pedido do médico que precisa ser analisado e orçado.</p>
+                    </div>
+                    <div class="inner-card p-4">
+                        <strong class="text-blue-900 block text-lg">Princípio Ativo</strong>
+                        <p class="text-sm text-gray-600 mt-1">A substância principal química ou natural que faz o efeito do medicamento.</p>
+                    </div>
+                    <div class="inner-card p-4">
+                        <strong class="text-blue-900 block text-lg">Excipiente / Veículo</strong>
+                        <p class="text-sm text-gray-600 mt-1">A base inativa onde o remédio é misturado (creme, cápsula, xarope, goma).</p>
+                    </div>
+                    <div class="inner-card p-4">
+                        <strong class="text-blue-900 block text-lg">Objeção & Rapport</strong>
+                        <p class="text-sm text-gray-600 mt-1"><strong>Objeção:</strong> A barreira para não comprar ("tá caro"). <br><strong>Rapport:</strong> Criar conexão rápida e simpatia com o cliente.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 3.5: DIA A DIA -->
+            <section id="diaadia" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">🗓️</span> O Seu Dia a Dia (Na Prática)
+                </h2>
+                <p class="mb-6 text-gray-700 font-medium">Para mostrar que você tem domínio da vaga, aqui está exatamente o que você fará na sua rotina como Atendente Help Desk de Manipulação:</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="inner-card p-5 border-l-4 border-blue-500">
+                        <h4 class="font-bold text-blue-900 text-lg mb-2">📞 1. Recepção de Receitas</h4>
+                        <p class="text-sm text-gray-700">Você receberá o contato de clientes (por telefone, WhatsApp ou encaminhados da loja física) enviando receitas médicas. O primeiro passo é o <strong>acolhimento ágil</strong> e a conferência se a receita está legível e completa.</p>
+                    </div>
+                    
+                    <div class="inner-card p-5 border-l-4 border-green-500">
+                        <h4 class="font-bold text-green-900 text-lg mb-2">💻 2. Elaboração de Orçamentos</h4>
+                        <p class="text-sm text-gray-700">Você lançará os dados da receita no sistema da Araujo. É preciso agilidade na digitação e atenção aos "princípios ativos" e dosagens para gerar o valor correto do orçamento.</p>
+                    </div>
+
+                    <div class="inner-card p-5 border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-yellow-900 text-lg mb-2">🗣️ 3. Negociação e Conversão</h4>
+                        <p class="text-sm text-gray-700">O coração da vaga! Você passará o valor para o cliente e usará técnicas de vendas para fechar o negócio. Vai contornar objeções de preço focando na qualidade, segurança e tradição do laboratório Araujo.</p>
+                    </div>
+
+                    <div class="inner-card p-5 border-l-4 border-purple-500">
+                        <h4 class="font-bold text-purple-900 text-lg mb-2">🔄 4. Follow-up Ativo</h4>
+                        <p class="text-sm text-gray-700">Fez um orçamento e o cliente disse "vou pensar"? Você terá uma rotina de retornar o contato (follow-up) no mesmo dia ou no dia seguinte para tentar resgatar a venda e bater sua meta de conversão.</p>
+                    </div>
+
+                    <div class="inner-card p-5 border-l-4 border-teal-500">
+                        <h4 class="font-bold text-teal-900 text-lg mb-2">📝 5. Suporte ao Farmacêutico</h4>
+                        <p class="text-sm text-gray-700">Em caso de dúvidas técnicas na receita ou dosagem que o sistema alertar, você fará a ponte com o Farmacêutico Responsável do laboratório para garantir 100% de segurança no orçamento.</p>
+                    </div>
+
+                    <div class="inner-card p-5 border-l-4 border-pink-500">
+                        <h4 class="font-bold text-pink-900 text-lg mb-2">🚚 6. Fechamento e Logística</h4>
+                        <p class="text-sm text-gray-700">Ao fechar a venda, você acorda a forma de pagamento, alinha o prazo de manipulação e organiza se a entrega será feita na casa do cliente ou retirada em uma das lojas físicas da Araujo.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 4: PERGUNTAS -->
+            <section id="perguntas" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">❓</span> Banco de Perguntas
+                </h2>
+                <p class="mb-6 text-gray-700">Clique nas perguntas para ver como responder da melhor forma (Método STAR e Foco em Valor):</p>
+                
+                <div class="space-y-4">
+                    <!-- Pergunta 1 -->
+                    <div class="rounded-xl overflow-hidden shadow-sm">
+                        <button class="accordion-btn w-full text-left p-4 font-bold text-blue-900 flex justify-between items-center" onclick="toggleAccordion('faq1')">
+                            1. "Por que você quer trabalhar na Araujo?"
+                            <span id="icon-faq1" class="text-xl transition-transform duration-300">+</span>
+                        </button>
+                        <div id="faq1" class="accordion-content bg-white bg-opacity-60">
+                            <div class="p-4 border-t border-white">
+                                <p class="text-red-600 text-sm mb-2"><strong>O que NÃO dizer:</strong> "Porque preciso de emprego/dinheiro."</p>
+                                <p class="text-green-800 font-medium"><strong>A Resposta Ideal:</strong> "A Araujo é uma referência de confiança em Minas Gerais. Trabalhar no setor de manipulação une o cuidado com a saúde ao desafio comercial das vendas, que é onde eu me destaco. Quero bater metas e crescer junto com a empresa."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pergunta 2 -->
+                    <div class="rounded-xl overflow-hidden shadow-sm">
+                        <button class="accordion-btn w-full text-left p-4 font-bold text-blue-900 flex justify-between items-center" onclick="toggleAccordion('faq2')">
+                            2. "Como você lida com um cliente que acha o orçamento caro?"
+                            <span id="icon-faq2" class="text-xl transition-transform duration-300">+</span>
+                        </button>
+                        <div id="faq2" class="accordion-content bg-white bg-opacity-60">
+                            <div class="p-4 border-t border-white">
+                                <p class="text-green-800 font-medium"><strong>Sua resposta:</strong> "Primeiro, eu ouço e valido a preocupação dele. Depois, eu não foco no preço, mas no <strong>valor</strong>. Explico sobre a qualidade da matéria-prima da Araujo, o controle de qualidade rigoroso do laboratório e a segurança de tomar uma fórmula feita por uma empresa centenária. Se houver margem, negocio a forma de pagamento."</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pergunta 3 -->
+                    <div class="rounded-xl overflow-hidden shadow-sm">
+                        <button class="accordion-btn w-full text-left p-4 font-bold text-blue-900 flex justify-between items-center" onclick="toggleAccordion('faq3')">
+                            3. "Conte uma situação em que você teve dificuldade para bater uma meta."
+                            <span id="icon-faq3" class="text-xl transition-transform duration-300">+</span>
+                        </button>
+                        <div id="faq3" class="accordion-content bg-white bg-opacity-60">
+                            <div class="p-4 border-t border-white">
+                                <p class="mb-2 text-sm text-gray-700"><em>Use o método STAR (Situação, Tarefa, Ação, Resultado):</em></p>
+                                <ul class="list-disc pl-5 space-y-1 text-green-800">
+                                    <li><strong>Situação/Tarefa:</strong> "Em um trabalho anterior, estávamos no fim do mês e a meta estava longe."</li>
+                                    <li><strong>Ação:</strong> "Fiz um levantamento de orçamentos antigos que não haviam sido fechados e fiz ligações ativas (follow-up) oferecendo uma condição especial ou apenas lembrando da importância do tratamento."</li>
+                                    <li><strong>Resultado:</strong> "Consegui recuperar várias vendas e bati a meta no último dia."</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pergunta 4 -->
+                    <div class="rounded-xl overflow-hidden shadow-sm">
+                        <button class="accordion-btn w-full text-left p-4 font-bold text-blue-900 flex justify-between items-center" onclick="toggleAccordion('faq4')">
+                            4. "Como você organiza seu tempo (ligações, orçamentos, negociação)?"
+                            <span id="icon-faq4" class="text-xl transition-transform duration-300">+</span>
+                        </button>
+                        <div id="faq4" class="accordion-content bg-white bg-opacity-60">
+                            <div class="p-4 border-t border-white">
+                                <p class="text-green-800 font-medium"><strong>Sua resposta:</strong> "Sou muito focado em processos. Entendo que o cliente tem pressa. Então, busco ler a receita com agilidade, monto o orçamento e, na hora de retornar a ligação, já tenho todos os cenários na cabeça (prazo de entrega, margem de negociação). O segredo é não deixar o orçamento esfriar."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 4.5: QUIZ INTERATIVO -->
+            <section id="quiz" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">📝</span> Quiz Prático (12 Questões)
+                </h2>
+                <p class="mb-6 text-gray-700 font-medium">Simule seu conhecimento agora. Escolha a resposta que um <strong>excelente vendedor da Araujo</strong> daria:</p>
+
+                <div class="space-y-6">
+                    <!-- Q1 -->
+                    <div class="inner-card p-5" id="container-q1">
+                        <p class="font-bold text-blue-900 mb-3">1. Qual é o principal foco do seu cargo como Atendente Help Desk de Manipulação?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q1', false, 'exp1')">A) Fazer a mistura dos medicamentos no laboratório com os farmacêuticos.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q1', true, 'exp1')">B) Atuar com foco na conversão de vendas, elaborando orçamentos e negociando com o cliente.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q1', false, 'exp1')">C) Apenas transferir ligações para as filiais da Drogaria Araujo.</button>
+                        <div id="exp1" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> A resposta certa é a B! A vaga exige perfil comercial (conversão e atingimento de metas), garantindo também um ótimo atendimento.
+                        </div>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="inner-card p-5" id="container-q2">
+                        <p class="font-bold text-blue-900 mb-3">2. O que significa "Conversão de Vendas" no seu dia a dia?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q2', false, 'exp2')">A) O tempo que o cliente passa no telefone.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q2', false, 'exp2')">B) Transformar reais em dólares na hora do pagamento.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q2', true, 'exp2')">C) A porcentagem de orçamentos gerados que efetivamente se transformaram em vendas pagas.</button>
+                        <div id="exp2" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Correto! C. Se você faz 10 orçamentos e fecha 4 vendas, sua conversão é de 40%. Seu objetivo é sempre aumentar essa taxa.
+                        </div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="inner-card p-5" id="container-q3">
+                        <p class="font-bold text-blue-900 mb-3">3. Um cliente acha o orçamento caro e cita a concorrência. Qual a sua primeira atitude?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q3', true, 'exp3')">A) Ouço com empatia, valido a preocupação e argumento o valor (segurança, qualidade da matéria-prima Araujo e prazo).</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q3', false, 'exp3')">B) Digo que a Araujo é a melhor e desligo o telefone se ele não quiser.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q3', false, 'exp3')">C) Dou 50% de desconto imediatamente sem consultar o sistema.</button>
+                        <div id="exp3" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa A! Em vendas, você nunca briga com o cliente. Você entende a dor dele e "vende valor" (qualidade, procedência), e não apenas preço.
+                        </div>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="inner-card p-5" id="container-q4">
+                        <p class="font-bold text-blue-900 mb-3">4. O que fazer se você não conseguir entender a letra do médico em uma receita?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q4', false, 'exp4')">A) Tento adivinhar qual é o medicamento para não atrasar o cliente.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q4', true, 'exp4')">B) Peço um momento ao cliente e tiro a dúvida com o Farmacêutico responsável para garantir total segurança.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q4', false, 'exp4')">C) Digo ao cliente para voltar ao médico e pedir outra receita.</button>
+                        <div id="exp4" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa B. Segurança na saúde vem em primeiro lugar. A equipe farmacêutica está ali para dar esse suporte técnico.
+                        </div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="inner-card p-5" id="container-q5">
+                        <p class="font-bold text-blue-900 mb-3">5. O que significa fazer o "Follow-up" de um cliente?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q5', false, 'exp5')">A) Seguir o cliente nas redes sociais da Araujo.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q5', true, 'exp5')">B) Entrar em contato ativamente com clientes que fizeram o orçamento, mas não fecharam na hora, para tentar converter a venda.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q5', false, 'exp5')">C) É a entrega do produto via motoboy.</button>
+                        <div id="exp5" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa B! Vendedores de alta conversão não desistem na primeira ligação. Eles retornam (follow-up) para resgatar a venda.
+                        </div>
+                    </div>
+
+                    <!-- Q6 -->
+                    <div class="inner-card p-5" id="container-q6">
+                        <p class="font-bold text-blue-900 mb-3">6. O que é o "Princípio Ativo" em uma fórmula manipulada?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q6', true, 'exp6')">A) A substância química ou natural principal responsável pelo efeito do medicamento.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q6', false, 'exp6')">B) O creme ou a cápsula onde o pó é colocado.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q6', false, 'exp6')">C) O desconto aplicado na venda ativa.</button>
+                        <div id="exp6" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa A. O Excipiente/veículo (cápsula, creme) é a base, enquanto o Princípio Ativo é o remédio em si que fará a ação no corpo.
+                        </div>
+                    </div>
+
+                    <!-- Q7 -->
+                    <div class="inner-card p-5" id="container-q7">
+                        <p class="font-bold text-blue-900 mb-3">7. O cliente exige a entrega da manipulação para o mesmo dia, mas o prazo técnico é de 48h. O que você faz?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q7', false, 'exp7')">A) Prometo para o mesmo dia só para garantir a venda, mesmo sabendo que vai atrasar.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q7', true, 'exp7')">B) Explico que para garantir a estabilidade e a mistura perfeita da fórmula exigida pela Anvisa, o prazo de 48h é inegociável para a segurança dele.</button>
+                        <div id="exp7" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa B. Honestidade e foco na segurança. Explicar o "porquê" da demora transforma a objeção em um atestado de qualidade técnica.
+                        </div>
+                    </div>
+
+                    <!-- Q8 -->
+                    <div class="inner-card p-5" id="container-q8">
+                        <p class="font-bold text-blue-900 mb-3">8. O que é "Ticket Médio"?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q8', false, 'exp8')">A) O comprovante de pagamento emitido na maquininha de cartão.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q8', true, 'exp8')">B) O valor médio gasto por cada cliente. (Total faturado ÷ Número de clientes).</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q8', false, 'exp8')">C) A senha para retirar o remédio na filial Araujo.</button>
+                        <div id="exp8" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa B. Aumentar o ticket médio (oferecendo parcelamento para um tratamento mais longo, por exemplo) é uma forma excelente de bater metas.
+                        </div>
+                    </div>
+
+                    <!-- Q9 -->
+                    <div class="inner-card p-5" id="container-q9">
+                        <p class="font-bold text-blue-900 mb-3">9. Estamos no dia 28 do mês e você está a 15% de bater sua meta. O que você faz?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q9', false, 'exp9')">A) Desisto, pois falta muito e não tem como alcançar.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q9', true, 'exp9')">B) Levanto todos os orçamentos não fechados da última quinzena e ligo oferecendo parcelamento ou reforçando o tratamento.</button>
+                        <div id="exp9" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa B! O perfil comercial exigido pela vaga é de alguém que corre atrás da meta com proatividade até o último dia útil.
+                        </div>
+                    </div>
+
+                    <!-- Q10 -->
+                    <div class="inner-card p-5" id="container-q10">
+                        <p class="font-bold text-blue-900 mb-3">10. O que é criar "Rapport" no atendimento telefônico?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q10', true, 'exp10')">A) É criar uma conexão imediata, empatia e confiança logo nos primeiros segundos de conversa com o cliente.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q10', false, 'exp10')">B) É ler o relatório de vendas mensal.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q10', false, 'exp10')">C) É a ficha técnica da receita médica.</button>
+                        <div id="exp10" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa A. Um sorriso na voz e chamar o cliente pelo nome com entusiasmo são chaves para um bom Rapport.
+                        </div>
+                    </div>
+
+                    <!-- Q11 -->
+                    <div class="inner-card p-5" id="container-q11">
+                        <p class="font-bold text-blue-900 mb-3">11. Como você organiza a prioridade entre ler receitas, gerar orçamentos e retornar ligações?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q11', false, 'exp11')">A) Faço tudo de uma vez sem método.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q11', true, 'exp11')">B) Foco em processos e agilidade. O orçamento quente não pode esfriar, então retorno a ligação assim que o cálculo estiver pronto, com argumentos de venda já em mente.</button>
+                        <div id="exp11" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa B. Organização e tempo de resposta (SLA) são fundamentais no Help Desk para o cliente não procurar a concorrência.
+                        </div>
+                    </div>
+
+                    <!-- Q12 -->
+                    <div class="inner-card p-5" id="container-q12">
+                        <p class="font-bold text-blue-900 mb-3">12. Na entrevista, o recrutador pergunta se você tem alguma dúvida. Qual é a melhor postura?</p>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q12', true, 'exp12')">A) Fazer uma pergunta inteligente, como: "Como é o treinamento inicial?" ou "Qual o maior desafio de vendas hoje?" para demonstrar interesse.</button>
+                        <button class="quiz-option" onclick="checkAnswer(this, 'container-q12', false, 'exp12')">B) Dizer apenas: "Não, entendi tudo, tchau".</button>
+                        <div id="exp12" class="explanation-box mt-3 p-3 bg-blue-50 rounded border border-blue-200 text-sm">
+                            <strong class="text-blue-800">Explicação:</strong> Alternativa A! Sempre faça uma pergunta no final. Isso mostra que você é engajado e já está pensando em como vai trabalhar lá dentro.
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ABA 5: CASOS PRÁTICOS -->
+            <section id="casos" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">🎭</span> Casos Práticos (Roleplay)
+                </h2>
+                <p class="mb-6 text-gray-700">Treine esses cenários em voz alta hoje. Imagine que está no telefone:</p>
+                
+                <div class="space-y-6">
+                    <!-- Cenário A -->
+                    <div class="bg-gradient-to-r from-blue-50 to-white p-6 rounded-2xl border border-blue-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-blue-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">CENÁRIO A</div>
+                        <h3 class="text-xl font-bold text-blue-900 mb-2">O Cliente "Pesquisador de Preço"</h3>
+                        <p class="text-gray-700 mb-4 bg-white p-3 rounded-lg border border-gray-100"><strong>Situação:</strong> O cliente liga, pede orçamento de um creme dermatológico. Você passa R$ 180,00. Ele diz: <em class="text-red-500">"Nossa, na farmácia do meu bairro ficou por R$ 110,00. Vocês cobrem?"</em></p>
                         
-                        ${step === 10 ? `
-                          ${PulseClick(`
-                            <div class="flex flex-col items-center gap-1 p-1">
-                              <i data-lucide="menu" style="width: 24px; height: 24px;" class="text-gray-800"></i>
-                              <span class="text-[10px] font-bold text-gray-800">Menu</span>
+                        <div class="flex gap-3 items-start">
+                            <div class="w-10 h-10 rounded-full bg-green-100 flex-shrink-0 flex items-center justify-center border border-green-300">
+                                <span class="text-xl">📞</span>
                             </div>
-                          `, 'rounded-xl')}
-                        ` : `
-                          <div class="flex flex-col items-center gap-1 p-1 text-blue-600">
-                            <i data-lucide="menu" style="width: 24px; height: 24px;"></i>
-                            <span class="text-[10px] font-bold">Menu</span>
-                          </div>
-                        `}
-                      </div>
-                    ` : ''}
-                  </div>
-                ` : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }
+                            <div class="bg-green-50 border border-green-200 p-4 rounded-xl rounded-tl-none w-full shadow-inner">
+                                <p class="text-green-900 font-medium">"Senhor João, entendo perfeitamente a sua busca pelo melhor valor. A diferença de preço na manipulação geralmente está atrelada à pureza do princípio ativo e à base utilizada. A Araujo garante 100% de precisão na dose que seu médico pediu, o que reflete direto no resultado do seu tratamento. Posso parcelar esse valor para o senhor em X vezes, e entregamos na sua casa. Vamos fechar e garantir a eficácia do seu tratamento?"</p>
+                            </div>
+                        </div>
+                    </div>
 
-      root.innerHTML = html;
+                    <!-- Cenário B -->
+                    <div class="bg-gradient-to-r from-teal-50 to-white p-6 rounded-2xl border border-teal-200 shadow-sm relative overflow-hidden">
+                        <div class="absolute top-0 right-0 bg-teal-500 text-white text-xs font-bold px-3 py-1 rounded-bl-lg">CENÁRIO B</div>
+                        <h3 class="text-xl font-bold text-teal-900 mb-2">O Cliente "Apressado"</h3>
+                        <p class="text-gray-700 mb-4 bg-white p-3 rounded-lg border border-gray-100"><strong>Situação:</strong> A cliente quer uma fórmula para emagrecimento urgente e exige para o mesmo dia, mas o laboratório pede 48 horas.</p>
+                        
+                        <div class="flex gap-3 items-start">
+                            <div class="w-10 h-10 rounded-full bg-teal-100 flex-shrink-0 flex items-center justify-center border border-teal-300">
+                                <span class="text-xl">📞</span>
+                            </div>
+                            <div class="bg-teal-50 border border-teal-200 p-4 rounded-xl rounded-tl-none w-full shadow-inner">
+                                <p class="text-teal-900 font-medium">"Dona Maria, compreendo totalmente a sua urgência em iniciar o tratamento. Para garantir a mistura perfeita e a estabilidade das suas cápsulas, nosso laboratório, que segue as normas mais rígidas da Anvisa, precisa desse prazo de 48h. É a garantia de que seu remédio fará o efeito desejado. Já posso aprovar aqui para a produção começar imediatamente e não atrasar mais?"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-      // Importante: Precisamos pedir para a biblioteca do Lucide injetar os SVGs dos ícones
-      // que nós acabamos de adicionar no HTML
-      setTimeout(() => {
-        lucide.createIcons();
-      }, 0);
-    }
+            <!-- ABA 5.5: ROTEIROS EXATOS -->
+            <section id="roteiros" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">💬</span> Roteiros Exatos (O que falar)
+                </h2>
+                <p class="mb-6 text-gray-700 font-medium">Use esses scripts (palavra por palavra) para demonstrar na entrevista que você já tem a postura de um vendedor sênior da Araujo:</p>
+                
+                <div class="grid md:grid-cols-2 gap-6">
+                    
+                    <!-- Abertura -->
+                    <div class="inner-card p-5 border-t-4 border-blue-500">
+                        <h4 class="font-bold text-blue-900 text-lg mb-3">1. Abertura do Atendimento</h4>
+                        <p class="text-sm text-gray-600 mb-2"><em>Objetivo: Profissionalismo e Rapport imediato.</em></p>
+                        <div class="bg-white p-3 rounded border border-gray-200">
+                            <p class="text-gray-800 font-medium italic">"Drogaria Araujo Manipulação, bom dia! Aqui é o Felipe, com quem eu tenho o prazer de falar?"</p>
+                            <p class="text-gray-500 text-sm mt-2">[Cliente responde o nome]</p>
+                            <p class="text-gray-800 font-medium italic mt-1">"Muito prazer, Sr(a). [Nome do Cliente]. Como posso ajudar o(a) senhor(a) com a sua receita hoje?"</p>
+                        </div>
+                    </div>
 
-    // Inicializa a primeira tela quando a página carregar
-    window.onload = render;
-  </script>
+                    <!-- Apresentando o Orçamento -->
+                    <div class="inner-card p-5 border-t-4 border-green-500">
+                        <h4 class="font-bold text-green-900 text-lg mb-3">2. Passando o Preço (Fechamento)</h4>
+                        <p class="text-sm text-gray-600 mb-2"><em>Objetivo: Falar o preço com segurança e já induzir a venda.</em></p>
+                        <div class="bg-white p-3 rounded border border-gray-200">
+                            <p class="text-gray-800 font-medium italic">"Sr. João, já fiz o levantamento da sua receita. A Araujo vai utilizar os princípios ativos de mais alta pureza para garantir o resultado que o seu médico pediu. O investimento no seu tratamento fica em R$ 150,00."</p>
+                            <p class="text-gray-800 font-bold italic mt-2 text-green-700">"Para facilitar, o senhor prefere fazer esse pagamento no PIX com desconto ou parcelado no cartão de crédito?"</p>
+                            <p class="text-gray-500 text-sm mt-1"><em>(Dica: Nunca pergunte "O senhor vai querer?". Dê opções de como ele vai pagar).</em></p>
+                        </div>
+                    </div>
+
+                    <!-- Follow up -->
+                    <div class="inner-card p-5 border-t-4 border-yellow-500">
+                        <h4 class="font-bold text-yellow-900 text-lg mb-3">3. Follow-up (Ligação Ativa)</h4>
+                        <p class="text-sm text-gray-600 mb-2"><em>Objetivo: Resgatar o cliente que disse que "ia pensar".</em></p>
+                        <div class="bg-white p-3 rounded border border-gray-200">
+                            <p class="text-gray-800 font-medium italic">"Olá, Dona Maria, tudo bem? Aqui é o Felipe da Araujo Manipulação. Estou retornando porque fizemos o seu orçamento ontem e, como se trata de um tratamento importante prescrito pelo seu médico, eu não queria que a senhora atrasasse o início da medicação."</p>
+                            <p class="text-gray-800 font-medium italic mt-2">"O que faltou para a gente aprovar a produção hoje? Consigo parcelar em mais vezes para ficar confortável para a senhora."</p>
+                        </div>
+                    </div>
+
+                    <!-- Pós Venda / Finalização -->
+                    <div class="inner-card p-5 border-t-4 border-purple-500">
+                        <h4 class="font-bold text-purple-900 text-lg mb-3">4. Fechamento e Logística</h4>
+                        <p class="text-sm text-gray-600 mb-2"><em>Objetivo: Passar segurança sobre a entrega.</em></p>
+                        <div class="bg-white p-3 rounded border border-gray-200">
+                            <p class="text-gray-800 font-medium italic">"Perfeito, Sr. João! Pagamento aprovado. Seu pedido já está sendo encaminhado para o nosso laboratório, que segue os mais rigorosos testes de qualidade."</p>
+                            <p class="text-gray-800 font-medium italic mt-2">"Ele estará pronto em 48 horas. O senhor prefere que seja entregue no seu endereço de cadastro ou deseja retirar na Araujo mais próxima da sua casa?"</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ABA 5.8: O ROTEIRO DA ENTREVISTA -->
+            <section id="roteiro-entrevista" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">🗣️</span> O Roteiro da Entrevista (Passo a Passo)
+                </h2>
+                <p class="mb-6 text-gray-700 font-medium">Este é o "script" previsto de como a entrevista vai fluir. Leia para prever os movimentos do recrutador e estar pronto para cada etapa:</p>
+                
+                <div class="space-y-6">
+                    
+                    <!-- Passo 1 -->
+                    <div class="inner-card p-5 border-l-4 border-blue-400">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-blue-100 text-blue-800 font-bold px-3 py-1 rounded-full text-sm">Fase 1</span>
+                            <h4 class="font-bold text-blue-900 text-lg">O Quebra-Gelo (Introdução)</h4>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm">
+                            <p class="text-gray-700 mb-2"><strong>👤 Recrutador(a):</strong> "Olá, Felipe! Tudo bem com você? Muito obrigada por participar do nosso processo."</p>
+                            <p class="text-blue-800 font-medium"><strong>👉 Você (Felipe):</strong> "Olá! Tudo ótimo. Eu que agradeço a oportunidade. Estou muito animado em falar com vocês, a Araujo sempre foi uma referência enorme para mim."</p>
+                            <p class="text-gray-500 italic mt-2 text-xs">Dica mental: Fale com um sorriso na voz. A primeira impressão de energia conta muito.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 2 -->
+                    <div class="inner-card p-5 border-l-4 border-green-400">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-green-100 text-green-800 font-bold px-3 py-1 rounded-full text-sm">Fase 2</span>
+                            <h4 class="font-bold text-green-900 text-lg">Apresentação Pessoal (O seu "Pitch")</h4>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm">
+                            <p class="text-gray-700 mb-2"><strong>👤 Recrutador(a):</strong> "Felipe, me conta um pouco sobre você e sobre a sua trajetória profissional."</p>
+                            <p class="text-green-800 font-medium"><strong>👉 Você (Felipe):</strong> "Com certeza! Eu sou um profissional muito focado em atendimento ao cliente e vendas. Na minha trajetória, aprendi a lidar com o público, a entender as dores das pessoas e a fechar negócios. Tenho facilidade com sistemas, sou ágil na digitação e gosto muito de trabalhar com metas. Me identifiquei com a vaga de Help Desk da Manipulação porque une esse cuidado com o cliente ao desafio de converter orçamentos e trazer resultados para o laboratório."</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 3 -->
+                    <div class="inner-card p-5 border-l-4 border-yellow-400">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-yellow-100 text-yellow-800 font-bold px-3 py-1 rounded-full text-sm">Fase 3</span>
+                            <h4 class="font-bold text-yellow-900 text-lg">Perguntas Comportamentais</h4>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm">
+                            <p class="text-gray-700 mb-2"><strong>👤 Recrutador(a):</strong> "Como você lida com a pressão de bater metas ou com clientes mais difíceis no telefone?"</p>
+                            <p class="text-yellow-800 font-medium"><strong>👉 Você (Felipe):</strong> "Eu encaro a meta como motivação. Se eu vejo que o mês está difícil, eu não espero o cliente ligar; eu faço follow-up de orçamentos antigos, por exemplo. Em relação aos clientes difíceis ou objeções de preço, eu mantenho a calma, ouço o cliente primeiro para criar 'rapport' e depois argumento mostrando o valor, a segurança e a qualidade que só um laboratório como o da Araujo pode oferecer."</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 4 -->
+                    <div class="inner-card p-5 border-l-4 border-purple-400">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-purple-100 text-purple-800 font-bold px-3 py-1 rounded-full text-sm">Fase 4</span>
+                            <h4 class="font-bold text-purple-900 text-lg">Situação Hipotética (O Teste)</h4>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm">
+                            <p class="text-gray-700 mb-2"><strong>👤 Recrutador(a):</strong> "E se o cliente ligar pedindo desconto porque achou caro, o que você fala?"</p>
+                            <p class="text-purple-800 font-medium"><strong>👉 Você (Felipe):</strong> "Eu digo: 'Sr. Cliente, eu entendo perfeitamente. Porém, na Araujo, o nosso preço reflete a pureza máxima do princípio ativo e o cumprimento rigoroso das normas da Anvisa. O senhor está investindo na garantia de que o seu tratamento médico vai funcionar de verdade. Para não pesar, o que acha de parcelarmos no cartão?'."</p>
+                            <p class="text-gray-500 italic mt-2 text-xs">Dica mental: Demonstre segurança. O recrutador quer ver você "vendendo" a resposta.</p>
+                        </div>
+                    </div>
+
+                    <!-- Passo 5 -->
+                    <div class="inner-card p-5 border-l-4 border-teal-400">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="bg-teal-100 text-teal-800 font-bold px-3 py-1 rounded-full text-sm">Fase 5</span>
+                            <h4 class="font-bold text-teal-900 text-lg">O Encerramento Estratégico</h4>
+                        </div>
+                        <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 text-sm">
+                            <p class="text-gray-700 mb-2"><strong>👤 Recrutador(a):</strong> "Felipe, foi ótimo conversar com você. Ficou alguma dúvida sobre a vaga ou sobre a Araujo?"</p>
+                            <p class="text-teal-800 font-medium mb-2"><strong>👉 Você (Felipe):</strong> "Ficou claro sim! Mas eu tenho uma pergunta sobre o dia a dia: Como funciona o treinamento inicial para que a gente conheça as formulações e consiga argumentar ainda melhor com os clientes?"</p>
+                            <p class="text-gray-700 mt-3 mb-2"><strong>👤 Recrutador(a):</strong> *(Responde sobre o treinamento e fica impressionado com a pergunta).*</p>
+                            <p class="text-teal-800 font-medium"><strong>👉 Você (Felipe):</strong> "Perfeito! Fico ainda mais animado. Agradeço muito o seu tempo e aguardo o retorno. Tenha um excelente dia!"</p>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- ABA 6: DICAS DE OURO -->
+            <section id="dicas" class="tab-content">
+                <h2 class="text-3xl font-bold text-blue-800 mb-6 flex items-center gap-2">
+                    <span class="text-4xl">💡</span> Dicas de Ouro para a Entrevista
+                </h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="flex gap-4 inner-card p-5 items-center">
+                        <div class="text-4xl">😊</div>
+                        <div>
+                            <h4 class="font-bold text-blue-900 text-lg">Sorriso na Voz</h4>
+                            <p class="text-sm text-gray-700">Como o trabalho é por telefone, fale com energia, clareza e um "sorriso" perceptível na voz. Eles avaliam isso o tempo todo.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex gap-4 inner-card p-5 items-center">
+                        <div class="text-4xl">👔</div>
+                        <div>
+                            <h4 class="font-bold text-blue-900 text-lg">Apresentação</h4>
+                            <p class="text-sm text-gray-700">Vista-se de forma profissional. O padrão corporativo da Araujo valoriza a boa apresentação, mesmo para cargos de backoffice.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 inner-card p-5 items-center">
+                        <div class="text-4xl">🎯</div>
+                        <div>
+                            <h4 class="font-bold text-blue-900 text-lg">Fome de Metas</h4>
+                            <p class="text-sm text-gray-700">Eles querem vendedores natos. Mostre que você é focado em resultados, gosta de desafios e de bater e superar números.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex gap-4 inner-card p-5 items-center">
+                        <div class="text-4xl">🙋‍♂️</div>
+                        <div>
+                            <h4 class="font-bold text-blue-900 text-lg">Faça Perguntas</h4>
+                            <p class="text-sm text-gray-700">Ao final, pergunte: <em>"Como é o treinamento inicial sobre formulações?"</em> ou <em>"Qual o maior desafio do setor hoje?"</em>. Demonstra muito interesse.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+        
+        <footer class="text-center text-blue-800 text-sm mt-auto pb-4 drop-shadow-md font-medium">
+            <p>Boa sorte, Felipe! Vai com tudo amanhã. 🍀</p>
+        </footer>
+    </div>
+
+    <!-- SCRIPTS -->
+    <script>
+        // Função para alternar as abas
+        function openTab(tabId) {
+            // Esconde todas as abas
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Remove 'active' de todos os botões
+            document.querySelectorAll('nav button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Mostra a aba selecionada e marca o botão
+            document.getElementById(tabId).classList.add('active');
+            event.currentTarget.classList.add('active');
+        }
+
+        // Função para Acordeão (Perguntas)
+        function toggleAccordion(id) {
+            const content = document.getElementById(id);
+            const icon = document.getElementById('icon-' + id);
+            
+            if (content.classList.contains('open')) {
+                content.style.maxHeight = '0px';
+                content.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+            } else {
+                content.classList.add('open');
+                content.style.maxHeight = content.scrollHeight + "px";
+                icon.style.transform = 'rotate(45deg)';
+            }
+        }
+
+        // Função de validação do Quiz
+        function checkAnswer(buttonElement, containerId, isCorrect, explanationId) {
+            const container = document.getElementById(containerId);
+            const buttons = container.querySelectorAll('.quiz-option');
+            
+            // Desabilita todos os botões dessa pergunta para evitar múltiplos cliques
+            buttons.forEach(btn => {
+                btn.classList.add('disabled');
+                btn.onclick = null; // Remove o evento de clique
+            });
+
+            // Aplica estilo verde(certo) ou vermelho(errado)
+            if (isCorrect) {
+                buttonElement.classList.add('correct');
+            } else {
+                buttonElement.classList.add('wrong');
+                // Encontra e mostra qual era a correta
+                const correctButton = Array.from(buttons).find(btn => btn.getAttribute('onclick') && btn.getAttribute('onclick').includes('true'));
+                if(correctButton) correctButton.classList.add('correct');
+            }
+
+            // Exibe a caixa de explicação
+            document.getElementById(explanationId).classList.add('show');
+        }
+
+        // Geração de bolhas animadas dinâmicas (Frutiger Aero effect)
+        function createBubbles() {
+            const container = document.getElementById('bubbles');
+            const bubbleCount = 15;
+
+            for (let i = 0; i < bubbleCount; i++) {
+                const bubble = document.createElement('div');
+                bubble.classList.add('bubble');
+                
+                // Tamanhos e posições aleatórias
+                const size = Math.random() * 60 + 20; // 20px a 80px
+                const left = Math.random() * 100; // 0% a 100% da tela
+                const delay = Math.random() * 10; // Atraso na animação
+                const duration = Math.random() * 10 + 10; // Duração de 10s a 20s
+
+                bubble.style.width = `${size}px`;
+                bubble.style.height = `${size}px`;
+                bubble.style.left = `${left}%`;
+                bubble.style.animationDelay = `${delay}s`;
+                bubble.style.animationDuration = `${duration}s`;
+
+                container.appendChild(bubble);
+            }
+        }
+
+        // Inicia as bolhas quando a página carrega
+        window.onload = createBubbles;
+    </script>
 </body>
 </html>
